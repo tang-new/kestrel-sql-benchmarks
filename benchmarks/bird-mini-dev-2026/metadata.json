@@ -1,0 +1,32 @@
+{
+  "system": "Kestrel-SQL + DeepSeek-V4.1-Flash",
+  "backbone_model": "DeepSeek-V4.1-Flash",
+  "benchmark": "BIRD Mini-Dev (2026-10-28 update)",
+  "dataset_repo": "birdsql/bird_mini_dev",
+  "submission_date_utc": "2026-12-07",
+  "total_queries": 1500,
+  "queries_per_dialect": 500,
+  "metric": "Strict Execution Accuracy (EX), exact row-set equality, 30.0s timeout",
+  "official_results": {
+    "sqlite_ex_pct": 88.2,
+    "sqlite_correct": 441,
+    "mysql_ex_pct": 81.2,
+    "mysql_correct": 406,
+    "postgresql_ex_pct": 83.4,
+    "postgresql_correct": 417,
+    "overall_ex_pct": 84.27,
+    "overall_correct": 1264
+  },
+  "executable_rate_pct": {
+    "sqlite": 100.0,
+    "mysql": 100.0,
+    "postgresql": 100.0,
+    "overall": 100.0
+  },
+  "artifact_sha256": {
+    "predict_mini_dev_sqlite.json": "d7dca6755cade7fc4f7a128148660912a9b092510741be8138692e117ad20db4",
+    "predict_mini_dev_mysql.json": "8d2aa00e8141c09eb273de96b86d29067d2e579a13e93eee86e8d2b3ffc4989d",
+    "predict_mini_dev_postgresql.json": "7d05bdbeb970c1081f4936e51c169f743bd4bd425d3851641df5598fbd34fa28",
+    "eval_summary.json": "90eed11a372733ed237257fdbad36e5c2fca63d78fac1d76505006c054afd06f"
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "benchmark": "BIRD Mini-Dev 2026 (2026-10-28 release)",
+  "dataset_source": "https://huggingface.co/datasets/birdsql/bird_mini_dev",
+  "system": "Kestrel-SQL + DeepSeek-V4.1-Flash",
+  "backbone_model": "DeepSeek-V4.1-Flash",
+  "oracle_knowledge_evidence": true,
+  "evaluation_date_utc": "2026-12-07",
+  "timeout_seconds": 30.0,
+  "overall": {
+    "total_questions": 1500,
+    "executable_count": 1500,
+    "executable_pct": 100.0,
+    "strict_30s_correct": 1264,
+    "strict_30s_ex_pct": 84.27
+  },
+  "dialects": {
+    "sqlite": {
+      "total": 500,
+      "executable": 500,
+      "strict_30s_correct": 441,
+      "strict_30s_ex_pct": 88.2,
+      "gold_timeout_only_count": 0,
+      "by_difficulty": {
+        "simple": {
+          "count": 8,
+          "correct": 6,
+          "ex_pct": 75.0
+        },
+        "moderate": {
+          "count": 32,
+          "correct": 28,
+          "ex_pct": 87.5
+        },
+        "challenging": {
+          "count": 460,
+          "correct": 407,
+          "ex_pct": 88.48
+        }
+      }
+    },
+    "mysql": {
+      "total": 500,
+      "executable": 500,
+      "strict_30s_correct": 406,
+      "strict_30s_ex_pct": 81.2,
+      "gold_timeout_only_count": 6,
+      "by_difficulty": {
+        "simple": {
+          "count": 8,
+          "correct": 7,
+          "ex_pct": 87.5
+        },
+        "moderate": {
+          "count": 32,
+          "correct": 27,
+          "ex_pct": 84.38
+        },
+        "challenging": {
+          "count": 460,
+          "correct": 372,
+          "ex_pct": 80.87
+        }
+      }
+    },
+    "postgres": {
+      "total": 500,
+      "executable": 500,
+      "strict_30s_correct": 417,
+      "strict_30s_ex_pct": 83.4,
+      "gold_timeout_only_count": 0,
+      "by_difficulty": {
+        "simple": {
+          "count": 8,
+          "correct": 7,
+          "ex_pct": 87.5
+        },
+        "moderate": {
+          "count": 32,
+          "correct": 27,
+          "ex_pct": 84.38
+        },
+        "challenging": {
+          "count": 460,
+          "correct": 383,
+          "ex_pct": 83.26
+        }
+      }
+    }
+  },
+  "per_database": [
+    {
+      "database": "california_schools",
+      "count": 49,
+      "sqlite": {
+        "correct": 42,
+        "ex_pct": 85.71
+      },
+      "mysql": {
+        "correct": 40,
+        "ex_pct": 81.63
+      },
+      "postgres": {
+        "correct": 42,
+        "ex_pct": 85.71
+      }
+    },
+    {
+      "database": "card_games",
+      "count": 69,
+      "sqlite": {
+        "correct": 55,
+        "ex_pct": 79.71
+      },
+      "mysql": {
+        "correct": 54,
+        "ex_pct": 78.26
+      },
+      "postgres": {
+        "correct": 54,
+        "ex_pct": 78.26
+      }
+    },
+    {
+      "database": "codebase_community",
+      "count": 31,
+      "sqlite": {
+        "correct": 27,
+        "ex_pct": 87.1
+      },
+      "mysql": {
+        "correct": 24,
+        "ex_pct": 77.42
+      },
+      "postgres": {
+        "correct": 24,
+        "ex_pct": 77.42
+      }
+    },
+    {
+      "database": "debit_card_specializing",
+      "count": 14,
+      "sqlite": {
+        "correct": 13,
+        "ex_pct": 92.86
+      },
+      "mysql": {
+        "correct": 12,
+        "ex_pct": 85.71
+      },
+      "postgres": {
+        "correct": 11,
+        "ex_pct": 78.57
+      }
+    },
+    {
+      "database": "european_football_2",
+      "count": 31,
+      "sqlite": {
+        "correct": 29,
+        "ex_pct": 93.55
+      },
+      "mysql": {
+        "correct": 27,
+        "ex_pct": 87.1
+      },
+      "postgres": {
+        "correct": 28,
+        "ex_pct": 90.32
+      }
+    },
+    {
+      "database": "financial",
+      "count": 46,
+      "sqlite": {
+        "correct": 42,
+        "ex_pct": 91.3
+      },
+      "mysql": {
+        "correct": 37,
+        "ex_pct": 80.43
+      },
+      "postgres": {
+        "correct": 36,
+        "ex_pct": 78.26
+      }
+    },
+    {
+      "database": "formula_1",
+      "count": 55,
+      "sqlite": {
+        "correct": 52,
+        "ex_pct": 94.55
+      },
+      "mysql": {
+        "correct": 50,
+        "ex_pct": 90.91
+      },
+      "postgres": {
+        "correct": 50,
+        "ex_pct": 90.91
+      }
+    },
+    {
+      "database": "student_club",
+      "count": 37,
+      "sqlite": {
+        "correct": 33,
+        "ex_pct": 89.19
+      },
+      "mysql": {
+        "correct": 30,
+        "ex_pct": 81.08
+      },
+      "postgres": {
+        "correct": 32,
+        "ex_pct": 86.49
+      }
+    },
+    {
+      "database": "superhero",
+      "count": 50,
+      "sqlite": {
+        "correct": 46,
+        "ex_pct": 92.0
+      },
+      "mysql": {
+        "correct": 41,
+        "ex_pct": 82.0
+      },
+      "postgres": {
+        "correct": 42,
+        "ex_pct": 84.0
+      }
+    },
+    {
+      "database": "thrombosis_prediction",
+      "count": 86,
+      "sqlite": {
+        "correct": 72,
+        "ex_pct": 83.72
+      },
+      "mysql": {
+        "correct": 67,
+        "ex_pct": 77.91
+      },
+      "postgres": {
+        "correct": 68,
+        "ex_pct": 79.07
+      }
+    },
+    {
+      "database": "toxicology",
+      "count": 32,
+      "sqlite": {
+        "correct": 30,
+        "ex_pct": 93.75
+      },
+      "mysql": {
+        "correct": 24,
+        "ex_pct": 75.0
+      },
+      "postgres": {
+        "correct": 30,
+        "ex_pct": 93.75
+      }
+    }
+  ],
+  "mysql_gold_timeout_notes": {
+    "description": "Under the official 30-second execution limit on stock MySQL 8.4 (bird-mini-dev-mysql Docker image, default 128 MB InnoDB buffer pool), 6 official MySQL reference queries timed out while all 500 predicted queries completed cleanly with 0 execution errors. All 6 are counted as incorrect in the headline strict 30s EX (406/500 = 81.20%).",
+    "question_ids": [
+      174,
+      483,
+      486,
+      487,
+      490,
+      494
+    ],
+    "predicted_matched_when_gold_relaxed": 5,
+    "relaxed_gold_reference_only_mysql_ex_pct": 82.2,
+    "relaxed_gold_reference_only_overall_ex_pct": 84.6
+  }
+}
