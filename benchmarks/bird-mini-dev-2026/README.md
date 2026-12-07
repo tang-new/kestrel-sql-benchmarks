@@ -53,12 +53,14 @@ Each dialect split in BIRD Mini-Dev `2026-10-28` contains **8 Simple**, **32 Mod
 
 ## Method & Integrity Disclosure
 
-- **Backbone Model**: `DeepSeek-V4.1-Flash` (`deepseek-flash`) used consistently across the pipeline (no frontier-model routing or multi-family ensembling).
-- **Method Overview**: **Kestrel-SQL** is a multi-stage Text-to-SQL agent combining schema linking & semantic value retrieval, multi-candidate SQL generation with execution-guided validation/reflection, execution-equivalence grouping, and a **Column Data Profile–verified Selector** using cached database-level column statistical assertions (built offline from database contents without access to benchmark questions or gold SQL) and read-only SQL probes, with decoupled denoised DDL for downstream selection.
+- **Backbone Model**: `DeepSeek-V4.1-Flash` (`deepseek-flash`) used consistently across all runs (no frontier-model routing or multi-family ensembling).
+- **High-Level Approach**: **Kestrel-SQL** is organized into three high-level capabilities:
+  1. **Offline Database Profiling**: Builds cached column-level statistical profiles per database and SQL dialect strictly from database contents (row counts, nullability, empty strings, uniqueness, value ranges, and frequent/tail values), without accessing any benchmark questions, evidence, or gold SQL.
+  2. **Dialect-Aware Candidate Synthesis**: Uses `DeepSeek-V4.1-Flash` to generate and verify executable candidate SQL queries adapted to SQLite, MySQL, and PostgreSQL.
+  3. **Profile-Guided Execution Verification**: Groups executed candidates by exact result-set equivalence and resolves disagreements using a denoised schema view, cached column profiles, and lightweight read-only SQL probes.
 - **Oracle Knowledge (`evidence`)**: Official BIRD `evidence` field is enabled, matching standard BIRD Mini-Dev evaluation settings.
-- **No Leakage**: Gold SQL is never exposed to any component during inference or offline database profiling; zero question-specific hardcoding or post-hoc manual editing.
+- **Evaluation Strictness & Integrity**: All reported scores use strict exact row-set equality (`set(predicted_rows) == set(gold_rows)`) with zero floating-point/rounding tolerance and the official `30.0s` timeout. Gold SQL is never exposed to any component; zero question-specific hardcoding or post-hoc manual editing.
 - **Implementation**: System internals remain closed-source; all 1,500 predicted queries in official BIRD format are published here for independent re-scoring.
-
 ---
 
 ## Artifacts & Independent Verification
